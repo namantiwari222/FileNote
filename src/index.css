@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --twilight-deep: #0e0b1d;
+  --twilight-panel: rgba(20, 16, 40, 0.78);
+  --twilight-panel-solid: #171230;
+  --twilight-surface: rgba(31, 24, 58, 0.72);
+  --twilight-border: rgba(223, 206, 255, 0.16);
+  --twilight-border-strong: rgba(223, 206, 255, 0.32);
+
+  --ink-light: #f6f3ff;
+  --ink-muted: #c8bfe6;
+  --ink-dark: #141124;
+  --ink-dark-soft: #433b63;
+
+  --lavender: #b497ff;
+  --violet: #7f5af0;
+  --peach: #f4a88e;
+  --rose: #e386b8;
+  --obsidian: #11131d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--twilight-deep);
+  color: var(--ink-light);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-bleed cosmic backdrop from reference image */
+.cosmic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #120d26;
+  background-image: url("/assets/aistudio/image_8fc89d9a.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+}
+
+.cosmic-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(180, 151, 255, 0.22), transparent 46%),
+    radial-gradient(circle at 20% 78%, rgba(244, 168, 142, 0.16), transparent 45%),
+    linear-gradient(
+      180deg,
+      rgba(17, 13, 35, 0.56) 0%,
+      rgba(16, 12, 33, 0.72) 45%,
+      rgba(12, 9, 24, 0.90) 100%
+    );
+  backdrop-filter: blur(4px);
+}
+
+.app-layer {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero window echoing the twilight sunset glass card */
+.hero-window {
+  background: linear-gradient(
+    145deg,
+    rgba(195, 178, 243, 0.88) 0%,
+    rgba(232, 198, 224, 0.86) 44%,
+    rgba(247, 197, 170, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 28px 70px rgba(8, 5, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+  color: var(--ink-dark);
+}
+
+/* Frosted cosmic cards */
+.cosmic-card {
+  background: var(--twilight-panel);
+  border: 1px solid var(--twilight-border);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(5, 3, 16, 0.35);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cosmic-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--twilight-border-strong);
+  background: rgba(29, 23, 56, 0.86);
+}
+
+.workbench-panel {
+  background: rgba(18, 14, 37, 0.86);
+  border: 1px solid rgba(223, 206, 255, 0.22);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(5, 3, 18, 0.55);
+}
+
+.drop-zone {
+  border: 2px dashed rgba(180, 151, 255, 0.46);
+  background: linear-gradient(
+    180deg,
+    rgba(127, 90, 240, 0.12) 0%,
+    rgba(244, 168, 142, 0.06) 100%
+  );
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--peach);
+  background: linear-gradient(
+    180deg,
+    rgba(180, 151, 255, 0.22) 0%,
+    rgba(244, 168, 142, 0.16) 100%
+  );
+}
+
+.btn-obsidian {
+  background: var(--obsidian);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-obsidian:hover:not(:disabled) {
+  background: #1b1e2f;
+  transform: translateY(-1px);
+}
+
+.btn-obsidian:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-dusk {
+  background: linear-gradient(135deg, #9878ff 0%, #e48bb8 55%, #f4a88e 100%);
+  color: #130e24;
+  font-weight: 700;
+  border: 0;
+  box-shadow: 0 8px 24px rgba(127, 90, 240, 0.32);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, opacity 150ms ease;
+}
+
+.btn-dusk:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.btn-dusk:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
